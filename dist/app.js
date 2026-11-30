@@ -365,6 +365,7 @@ function enhanceRoundThree(route) {
   if (route === '/') {
     document.querySelector('.magazine-section')?.remove();
     document.querySelector('.magazine-partners-home')?.remove();
+    $('.bloom-panel')?.closest('section')?.remove();
     const grid = $('.world-grid');
     if (grid && !grid.querySelector('.bloom-world-card')) {
       grid.insertAdjacentHTML('beforeend', '<a class="world-card bloom-world-card" href="#/bloom"><span class="card-no">BLOOM / PRENATAL + POSTPARTUM WELLNESS</span><span class="round-arrow" aria-hidden="true">↗</span><div class="card-art image-art"><img src="assets/bloom-couple.webp" alt="Expectant parents sharing a supportive moment" loading="lazy"></div><h3>Your next chapter.<br>With support.</h3><p>Practical preparation for pregnancy, birth and the weeks that follow.</p></a>');
@@ -376,8 +377,19 @@ function enhanceRoundThree(route) {
     if (eventTitle) eventTitle.textContent = 'Wellness in the City Annual Event';
   }
   if (route === '/vault') $('.pause-section')?.remove();
-  if (route === '/courses') {
-    document.querySelectorAll('.course-topic .button').forEach(control => { control.childNodes[0].textContent = 'Access the course'; });
+  if (route === '/courses' || route === '/mycourses') {
+    const learningDescription = $('.learning-platform p');
+    if (learningDescription) learningDescription.textContent = 'Course access is being prepared. Contact the team for availability and updates.';
+    document.querySelectorAll('.learning-platform .button, .course-topic .button, a[href*="elev8tingcoaches.com"]').forEach(control => {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = control.className;
+      action.dataset.action = 'workshops';
+      action.setAttribute('aria-haspopup','dialog');
+      action.innerHTML = control.innerHTML;
+      if (control.matches('.course-topic .button')) action.childNodes[0].textContent = 'Access the course';
+      control.replaceWith(action);
+    });
     $('.bloom-course-link')?.remove();
     const topics = $('.course-topic-grid');
     if (topics) topics.insertAdjacentHTML('afterend', '<section class="course-city-callout"><div><span class="eyebrow">COMMUNITY CONNECTIONS</span><h2>Let’s bring wellness into the community</h2><p>Join the Wellness in the City Annual Event.</p></div><a class="button light" href="#/city">Explore the event <span aria-hidden="true">↗</span></a></section>');
@@ -385,6 +397,10 @@ function enhanceRoundThree(route) {
   if (route === '/bloom') {
     const image = $('.bloom-hero .bloom-lifestyle');
     if (image) { image.src = 'assets/bloom-exercise.jpg'; image.alt = 'Pregnant women practising movement in a prenatal wellness class'; }
+  }
+  if (route === '/city') {
+    const communityLine = $('.city-page-art .eyebrow');
+    if (communityLine) communityLine.textContent = 'LET’S BRING WELLNESS INTO THE COMMUNITY';
   }
   if (route === '/about') {
     const portrait = $('.founder-card:nth-child(2) .founder-photo');

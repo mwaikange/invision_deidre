@@ -86,8 +86,28 @@
 .course-city-callout h2 { margin: 8px 0; font-size: clamp(28px, 3.4vw, 44px); }
 .course-city-callout p { margin: 0; color: #f8f2ff; }
 
+.bloom-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.bloom-details > *,
+.bloom-details .accordion,
+.bloom-details .accordion details { min-width: 0; }
+.bloom-details .accordion summary {
+  width: 100%;
+  max-width: 100%;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  gap: 12px;
+}
+.bloom-details .accordion summary::after { flex: 0 0 auto; margin-left: auto; }
+
 @media (max-width: 650px) {
   .course-city-callout { align-items: flex-start; flex-direction: column; padding: 26px; }
+}
+
+@media (max-width: 850px) {
+  .bloom-details { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bloom-details .accordion details { padding: 16px 0; }
+  .bloom-details .accordion summary { font-size: clamp(17px, 4.5vw, 20px); }
 }
 
 .floating-note .note-detail {
