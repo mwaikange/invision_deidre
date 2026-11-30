@@ -1,0 +1,200 @@
+.world-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.world-grid .world-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #edf3ff;
+}
+
+.world-grid .world-card h3 {
+  display: flex;
+  align-items: center;
+  min-height: 2.45em;
+  padding-right: 30px;
+  font-size: clamp(22px, 2.25vw, 32px);
+  line-height: 1.17;
+}
+
+.world-grid .world-card .card-art {
+  flex: none;
+  margin-top: 20px;
+  margin-bottom: 19px;
+}
+
+.world-grid .world-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.world-grid .world-card .service-tagline {
+  color: #244b91;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.service-shortcuts a {
+  background: #e8f0ff;
+  border: 1px solid #cbd8ed;
+}
+
+.section-head .section-tagline {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.7vw, 23px);
+  line-height: 1.45;
+}
+
+.page-title .page-head h1 {
+  max-width: 950px;
+  margin-top: 0;
+  font-size: clamp(41px, 6.2vw, 84px);
+  line-height: 1.07;
+  overflow-wrap: break-word;
+}
+
+.page-title .page-head .page-tagline {
+  margin: 16px 0 0;
+  color: #244b91;
+  font-size: clamp(19px, 2.3vw, 31px);
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.photo-hero .floating-note {
+  background: #392557;
+}
+
+.photo-hero .floating-note .note-icon {
+  color: #392557;
+  background: #f2d789;
+}
+
+.course-city-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 48px 0;
+  padding: 34px;
+  border-radius: 20px;
+  background: #392557;
+  color: #fff;
+}
+
+.course-city-callout h2 { margin: 8px 0; font-size: clamp(28px, 3.4vw, 44px); }
+.course-city-callout p { margin: 0; color: #f8f2ff; }
+
+@media (max-width: 650px) {
+  .course-city-callout { align-items: flex-start; flex-direction: column; padding: 26px; }
+}
+
+.floating-note .note-detail {
+  max-width: 142px;
+  color: #f8f2ff;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.city-strip h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(27px, 3.4vw, 45px);
+  line-height: 1.12;
+}
+
+.founder-grid .founder-card .founder-photo {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.page-title .page-head > .page-topic {
+  display: block;
+  margin: 0 0 12px;
+  color: #0939bf;
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+}
+
+.page-title .page-head > h1.page-tagline {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.12;
+}
+
+.world-grid .world-card .card-no {
+  min-height: 2.4em;
+  font-size: clamp(13px, 1.45vw, 17px);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.world-grid .world-card h3 {
+  font-size: clamp(20px, 2vw, 27px);
+}
+
+.world-grid .world-card:nth-child(3n + 1) { background: #edf3ff; }
+.world-grid .world-card:nth-child(3n + 2) { background: #f3efff; }
+.world-grid .world-card:nth-child(3n) { background: #fff3e8; }
+
+.bloom-panel.round-three-bloom {
+  background: #392557;
+  color: #fff;
+}
+
+.bloom-panel.round-three-bloom .bloom-copy > .eyebrow,
+.bloom-panel.round-three-bloom .bloom-copy > p { color: #f8f2ff; }
+
+.bloom-panel.round-three-bloom .pill {
+  color: #392557;
+  background: #fff;
+}
+
+.photo-hero .floating-note { background: #1540c5; }
+
+.photo-hero .floating-note .note-icon {
+  color: #1540c5;
+  background: #f2d789;
+}
+
+@media (max-width: 560px) {
+  .page-title .page-head > .page-topic { font-size: 36px; }
+  .page-title .page-head > h1.page-tagline { font-size: 27px; }
+  .world-grid .world-card .card-no { font-size: 15px; }
+}
+
+footer .learning-trigger {
+  display: block;
+  width: fit-content;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+@media (max-width: 850px) {
+  .world-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .floating-note .note-detail {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .world-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .world-grid .world-card h3 {
+    min-height: 0;
+    font-size: 25px;
+  }
+}

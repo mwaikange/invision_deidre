@@ -31,3 +31,11 @@ Use case: photorealistic-natural. Asset type: pregnancy wellness course lifestyl
 ### nourish
 
 Use case: photorealistic-natural. Asset type: wellness website editorial food photograph, landscape 3:2. Vibrant relaxed lunch on a lime-green outdoor table: ceramic bowls with leafy greens, chickpeas, roasted sweet potato, tomatoes, sliced avocado, bright citrus and fresh herbs, a small glass of water. One person's dark-skinned hands serving salad, casual and real. Strong sun and graphic dappled leaf shadows, coral napkin, lilac ceramic plate, fresh abundant colour and tactile textures. Overhead slightly angled crop, premium magazine food photography with warm film character. No text, no logos, no labels, no borders.
+
+### Online learning
+
+`dist/assets/online-learning.webp` is an illustrative AI-generated image of a learner working at a laptop. The home page uses it for the online courses shortcut and the Professional Development Workshops card.
+
+The Our Story page displays a crop of Dr Deidre Kwenani’s supplied portrait in `dist/assets/deidre-kwenani-crop.webp`.
+
+The BLOOM course page uses the prenatal exercise image shown in the supplied Round 3 website brief at `dist/assets/bloom-exercise.jpg`.

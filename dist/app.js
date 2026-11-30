@@ -356,11 +356,48 @@ function enhanceMotion(route) {
   if ('IntersectionObserver' in window) { scene.observer = new IntersectionObserver(entries => { if (activeScene !== scene) return; scene.visible = entries[0].isIntersecting; updateScenePlayback(); },{threshold:.1}); scene.observer.observe(host); }
   else { scene.visible = true; updateScenePlayback(); }
 }
+function enhanceRoundThree(route) {
+  document.querySelectorAll('.page-title .page-head').forEach(head => {
+    const topic = head.querySelector(':scope > .eyebrow');
+    const tagline = head.querySelector(':scope > h1');
+    if (topic && tagline) { topic.classList.add('page-topic'); tagline.classList.add('page-tagline'); }
+  });
+  if (route === '/') {
+    document.querySelector('.magazine-section')?.remove();
+    document.querySelector('.magazine-partners-home')?.remove();
+    const grid = $('.world-grid');
+    if (grid && !grid.querySelector('.bloom-world-card')) {
+      grid.insertAdjacentHTML('beforeend', '<a class="world-card bloom-world-card" href="#/bloom"><span class="card-no">BLOOM / PRENATAL + POSTPARTUM WELLNESS</span><span class="round-arrow" aria-hidden="true">↗</span><div class="card-art image-art"><img src="assets/bloom-couple.webp" alt="Expectant parents sharing a supportive moment" loading="lazy"></div><h3>Your next chapter.<br>With support.</h3><p>Practical preparation for pregnancy, birth and the weeks that follow.</p></a>');
+    }
+    $('.bloom-panel')?.classList.add('round-three-bloom');
+    const courseImages = document.querySelectorAll('.service-shortcuts a[href="#/courses"] img, .course-world-card .card-art img');
+    courseImages.forEach(image => { image.src = 'assets/online-learning.webp'; image.alt = 'Learner working at a laptop'; });
+    const eventTitle = $('.city-strip h3');
+    if (eventTitle) eventTitle.textContent = 'Wellness in the City Annual Event';
+  }
+  if (route === '/vault') $('.pause-section')?.remove();
+  if (route === '/courses') {
+    document.querySelectorAll('.course-topic .button').forEach(control => { control.childNodes[0].textContent = 'Access the course'; });
+    $('.bloom-course-link')?.remove();
+    const topics = $('.course-topic-grid');
+    if (topics) topics.insertAdjacentHTML('afterend', '<section class="course-city-callout"><div><span class="eyebrow">COMMUNITY CONNECTIONS</span><h2>Let’s bring wellness into the community</h2><p>Join the Wellness in the City Annual Event.</p></div><a class="button light" href="#/city">Explore the event <span aria-hidden="true">↗</span></a></section>');
+  }
+  if (route === '/bloom') {
+    const image = $('.bloom-hero .bloom-lifestyle');
+    if (image) { image.src = 'assets/bloom-exercise.jpg'; image.alt = 'Pregnant women practising movement in a prenatal wellness class'; }
+  }
+  if (route === '/about') {
+    const portrait = $('.founder-card:nth-child(2) .founder-photo');
+    if (portrait) { portrait.src = 'assets/deidre-kwenani-crop.webp'; portrait.width = 552; portrait.height = 600; }
+    document.querySelectorAll('.founder-card .button').forEach(control => { control.href = '#/contact'; control.childNodes[0].textContent = 'Contact us'; });
+  }
+}
 function render() {
   stopScene();
   stopBreath(false);
   const route = location.hash.replace(/^#/,'') || '/';
   $('#main').innerHTML = pages[route] ? pages[route]() : heading('Page not found','Let’s find your way <em>back.</em>') + `<section class="wrap content-section">${button('Back to our world','#/')}</section>`;
+  enhanceRoundThree(route);
   enhancePhotography(route); enhanceMotion(route); document.title = `${titles[route] || 'Page not found'} | InVision Wellness`;
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + route ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   $('nav').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded','false'); $('.menu-toggle').setAttribute('aria-label','Open menu'); $('.nav-drop').open = false;
@@ -528,9 +565,10 @@ document.addEventListener('click',e => {
     }
   }
   if (target?.dataset.action === 'ticker') { const paused = $('.testimonial-ticker').classList.toggle('paused'); target.setAttribute('aria-pressed',String(paused)); target.innerHTML = paused ? 'Play testimonials <span aria-hidden="true">▶</span>' : 'Pause testimonials <span aria-hidden="true">Ⅱ</span>'; }
+  if (target?.dataset.action === 'workshops') showModal(`<span class="eyebrow">WELLNESS WORKSHOPS</span><h2>Wellness Workshops are being prepared</h2><p>Contact the team to express interest and we’ll let you know when the courses are available.</p>${inquiry('Wellness Workshops — course updates','Contact the team')}`);
   if (target?.dataset.action === 'portal') showModal(`<span class="eyebrow">QUICK CARE CLINIC</span><h2>Patient portal<br>is being prepared.</h2><p>Secure sign-in, intake forms and test-result access are not active yet.</p><p>Please do not send test results or medical records through the website’s general enquiry form.</p>${button('Contact the team','#/contact')}`);
   if (target?.dataset.action === 'privacy') showModal('<span class="eyebrow">YOUR DETAILS, WITH CARE</span><h2>Privacy & enquiries.</h2><p>The enquiry form prepares an email on your device. Nothing is sent until you review and send it through your email app. This site does not store enquiry form responses.</p><p>Saved magazine issues are stored only in this browser. Use the heart buttons to remove them, or clear your browser’s site data.</p><p>We do not collect patient information or display medical records on this website. For questions about your details, contact wellnessinvision@gmail.com.</p><p>Typography may be loaded from Google Fonts. If it is unavailable, your device’s fonts are used.</p>');
-  if (target?.dataset.action === 'image-credit') showModal('<span class="eyebrow">THE PICTURES</span><h2>A little creative perspective.</h2><p>The InVision and BLOOM logos, founders’ portraits, VA(u)LT artwork, magazine covers and article pages were supplied for this website. The VA(u)LT U includes a new phone detail.</p><p>The movement, workplace, professional development, pregnancy, clinic, food and link preview scenes were created with AI for this website. They are illustrative lifestyle imagery, rather than photographs of InVision staff, clients or events.</p>');
+  if (target?.dataset.action === 'image-credit') showModal('<span class="eyebrow">THE PICTURES</span><h2>A little creative perspective.</h2><p>The InVision and BLOOM logos, founders’ portraits, VA(u)LT artwork, magazine covers and article pages were supplied for this website. The VA(u)LT U includes a new phone detail.</p><p>The movement, workplace, online learning, clinic, food and pregnancy scenes were created with AI for this website. They are illustrative lifestyle imagery, rather than photographs of InVision staff, clients or events.</p>');
   if (!e.target.closest('.nav-drop')) $('.nav-drop').open = false;
 });
 $('#modal').addEventListener('click',e => { if (e.target !== $('#modal')) return; const r = $('#modal').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#modal').close(); });
