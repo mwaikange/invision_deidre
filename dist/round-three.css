@@ -110,6 +110,12 @@
   .bloom-details .accordion summary { font-size: clamp(17px, 4.5vw, 20px); }
 }
 
+.pause-section + .city-home { padding-top: 36px; }
+
+@media (max-width: 560px) {
+  .pause-section + .city-home { padding-top: 32px; }
+}
+
 .floating-note .note-detail {
   max-width: 142px;
   color: #f8f2ff;
